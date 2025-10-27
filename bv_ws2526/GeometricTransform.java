@@ -52,22 +52,23 @@ public class GeometricTransform {
 
 	    for (int yd = 0; yd < heightDst; yd++) {
 	        for (int xd = 0; xd < widthDst; xd++) {
-	            // Zielkoordinaten relativ zum Bildmittelpunkt
+
+
 	            double xdStrich = xd - halfDstW;
 	            double ydStrich = yd - halfDstH;
 
-	            // Inverse perspektivische Projektion
+
 	            double ysStrich = ydStrich / (cosA - s * sinA * ydStrich);
 	            double xsStrich = xdStrich * (1 + s * sinA * ysStrich);
 
-	            // Zurück in Quellbild-Koordinaten
+
 	            double xs = xsStrich + halfSrcW;
 	            double ys = ysStrich + halfSrcH;
 
 	            int xNearest = (int)Math.round(xs);
 	            int yNearest = (int)Math.round(ys);
 
-	            // Hintergrund weiß, falls außerhalb
+	            // Hintergrund weiß
 	            if (xNearest < 0 || yNearest < 0 || xNearest >= widthSrc || yNearest >= heightSrc) {
 	                dstData[yd * widthDst + xd] = 0xFFFFFFFF;
 	            } else {
@@ -116,7 +117,7 @@ public class GeometricTransform {
 	            double xs = xsStrich + halfSrcW;
 	            double ys = ysStrich + halfSrcH;
 
-	            // Bilinear interpolation
+	            // Bilineare interpolation
 	            int x0 = (int)Math.floor(xs);
 	            int y0 = (int)Math.floor(ys);
 	            int x1 = x0 + 1;
